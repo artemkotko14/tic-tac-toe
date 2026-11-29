@@ -149,12 +149,18 @@ function makeMove(index) {
 
     if (currentTurn === "x") {
       cell.classList.add("game__cell--x");
-      cell.setAttribute("aria-label", `${cell.getAttribute("aria-label")}, X`);
+      cell.setAttribute(
+        "aria-label",
+        cell.getAttribute("aria-label").replace(", empty", ", X"),
+      );
       xArray.push(index);
       currentTurn = "o";
     } else {
       cell.classList.add("game__cell--o");
-      cell.setAttribute("aria-label", `${cell.getAttribute("aria-label")}, O`);
+      cell.setAttribute(
+        "aria-label",
+        cell.getAttribute("aria-label").replace(", empty", ", O"),
+      );
       oArray.push(index);
       currentTurn = "x";
     }
@@ -561,10 +567,6 @@ function loadGame() {
   endRoundMessage.innerHTML = savedGame.endRoundMessageText;
 
   gameCells.forEach((cell, index) => {
-    cell.setAttribute(
-      "aria-label",
-      cell.getAttribute("aria-label").replace(/, (empty|X|O)$/, ", empty"),
-    );
     if (xArray.includes(index)) {
       cell.classList.add("game__cell--x");
       cell.setAttribute(
