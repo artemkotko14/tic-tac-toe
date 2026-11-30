@@ -30,6 +30,7 @@ const xTurnImg = document.getElementById("x-turn-img");
 const oTurnImg = document.getElementById("o-turn-img");
 const endRoundMessage = document.getElementById("end-round-message");
 const overlay = document.getElementById("overlay");
+const gameAnnouncement = document.getElementById("game-announcement");
 
 let gameMode = "";
 let player1Mark = "o";
@@ -144,6 +145,8 @@ gameCells.forEach((cell, index) => {
 
 function makeMove(index) {
   const cell = gameCells[index];
+  const moveMark = currentTurn.toUpperCase();
+  const cellPosition = positionNames[index];
   if (!roundIsOver && !cell.classList.contains("game__cell--taken")) {
     cell.classList.add("game__cell--taken");
 
@@ -163,6 +166,9 @@ function makeMove(index) {
       );
       oArray.push(index);
       currentTurn = "x";
+    }
+    if (gameMode === "cpu" && moveMark !== player1Mark.toUpperCase()) {
+      gameAnnouncement.textContent = `${moveMark} played in the ${cellPosition.toLowerCase()}.`;
     }
     checkWin();
     updateBoard();
@@ -445,7 +451,6 @@ function startNewGame() {
   xWinsElement.textContent = xWins;
   oWinsElement.textContent = oWins;
   tiesElement.textContent = ties;
-
   firstTurn = "o";
   newRound();
 }
@@ -466,6 +471,7 @@ function checkWin() {
           winningSign = "o";
           roundIsOver = true;
         }
+
         for (let index = 0; index < winningCombinations[i].length; index++) {
           gameCells[winningCombinations[i][index]].classList.add(
             `winner-${winningSign}`,
@@ -501,6 +507,7 @@ function newRound() {
   xWonTitle.classList.add("hidden");
   tieTitle.classList.add("hidden");
   endRoundMenu.classList.add("hidden");
+
   showOverlay();
   roundIsOver = false;
   startNewRound();

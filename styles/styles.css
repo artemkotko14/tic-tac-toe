@@ -565,4 +565,7 @@ main {
     width: 3.96625rem;
     height: 3.96625rem;
   }
+}
+.game-announcement {
+  opacity: 0;
 }/*# sourceMappingURL=styles.css.map */

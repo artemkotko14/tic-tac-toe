@@ -128,11 +128,11 @@
       </div>
       <div class="game-modal game-modal--round hidden" id="end-round-menu">
         <p class="game-modal__message" id="end-round-message"></p>
-        <h2 class="game-modal__title game-modal__title--x hidden" id="x-won-title">
+        <h2 class="game-modal__title game-modal__title--x hidden" id="x-won-title" aria-label="X takes the round">
           <img src="./starter-code/assets/icon-x.svg" class="game-modal__img--x" alt="">
           <span>Takes round</span>
         </h2>
-        <h2 class=" game-modal__title game-modal__title--o hidden" id="o-won-title">
+        <h2 class=" game-modal__title game-modal__title--o hidden" id="o-won-title" aria-label="O takes the round">
           <img src="./starter-code/assets/icon-o.svg" class="game-modal__img--o" alt="">
           <span>Takes round</span>
         </h2>
@@ -144,6 +144,7 @@
         </div>
       </div>
     </div>
+    <p id="game-announcement" aria-live="polite" aria-atomic="true" class="game-announcement"></p>
   </main>
   <!-- Game board end -->
   <script src="app.js"></script>
