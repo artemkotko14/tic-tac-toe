@@ -44,6 +44,7 @@ let roundIsOver = false;
 let firstTurn = "o";
 let winningSign = "";
 let computerMovePending = false;
+let computerMoveTimeout;
 
 const winningCombinations = [
   [0, 1, 2],
@@ -167,9 +168,7 @@ function makeMove(index) {
       oArray.push(index);
       currentTurn = "x";
     }
-    if (gameMode === "cpu" && moveMark !== player1Mark.toUpperCase()) {
-      gameAnnouncement.textContent = `${moveMark} played in the ${cellPosition.toLowerCase()}.`;
-    }
+    gameAnnouncement.textContent = `${moveMark} played in the ${cellPosition.toLowerCase()}.`;
     checkWin();
     updateBoard();
     if (xArray.length + oArray.length === 9 && !roundIsOver) {
@@ -179,6 +178,7 @@ function makeMove(index) {
       tieTitle.classList.remove("hidden");
       endRoundMessage.classList.add("hidden");
       endRoundMenu.classList.remove("hidden");
+      tieTitle.focus();
       showOverlay();
     }
     saveGame();
@@ -196,7 +196,7 @@ function computerMove() {
   if (availableCells.length === 0) return;
   const computerCell = moveSelection(availableCells);
   computerMovePending = true;
-  setTimeout(() => {
+  computerMoveTimeout = setTimeout(() => {
     computerMovePending = false;
     makeMove(computerCell);
   }, 500);
@@ -494,6 +494,11 @@ function checkWin() {
         }
         endRoundMessage.classList.remove("hidden");
         endRoundMenu.classList.remove("hidden");
+        if (winningSign === "x") {
+          xWonTitle.focus();
+        } else {
+          oWonTitle.focus();
+        }
         showOverlay();
 
         return;
@@ -514,6 +519,10 @@ function newRound() {
   saveGame();
 }
 function quitGame() {
+  gameAnnouncement.textContent = "";
+  clearTimeout(computerMoveTimeout);
+  computerMovePending = false;
+  roundIsOver = true;
   restartMenu.classList.add("hidden");
   game.classList.add("hidden");
   newGameMenu.classList.remove("hidden");

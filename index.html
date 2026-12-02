@@ -128,15 +128,18 @@
       </div>
       <div class="game-modal game-modal--round hidden" id="end-round-menu">
         <p class="game-modal__message" id="end-round-message"></p>
-        <h2 class="game-modal__title game-modal__title--x hidden" id="x-won-title" aria-label="X takes the round">
+        <h2 class="game-modal__title game-modal__title--x hidden" id="x-won-title" aria-label="X takes the round"
+          aria-describedby="end-round-message" tabindex="-1">
           <img src="./starter-code/assets/icon-x.svg" class="game-modal__img--x" alt="">
           <span>Takes round</span>
         </h2>
-        <h2 class=" game-modal__title game-modal__title--o hidden" id="o-won-title" aria-label="O takes the round">
+        <h2 class=" game-modal__title game-modal__title--o hidden" id="o-won-title" aria-label="O takes the round"
+          aria-describedby="end-round-message" tabindex="-1">
           <img src="./starter-code/assets/icon-o.svg" class="game-modal__img--o" alt="">
           <span>Takes round</span>
         </h2>
-        <h2 class="game-modal__title hidden" id="tie-title">Round tied</h2>
+        <h2 class="game-modal__title hidden" id="tie-title" aria-describedby="end-round-message" tabindex="-1">Round
+          tied</h2>
         <div class="game-modal__buttons">
           <button type="button" class="btn btn--slate btn--quit" id="quit-btn">quit</button>
           <button type="button" class="btn btn--amber btn--next-round" id="next-round-btn">next
