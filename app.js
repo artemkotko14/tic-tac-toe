@@ -31,6 +31,7 @@ const oTurnImg = document.getElementById("o-turn-img");
 const endRoundMessage = document.getElementById("end-round-message");
 const overlay = document.getElementById("overlay");
 const gameAnnouncement = document.getElementById("game-announcement");
+const gameScoreboard = document.querySelector(".game__scoreboard");
 
 let gameMode = "";
 let player1Mark = "o";
@@ -112,6 +113,7 @@ const positionNames = [
   });
 });
 restartGameBtn.addEventListener("click", () => {
+  gameAnnouncement.textContent = "";
   restartMenu.classList.remove("hidden");
   showOverlay();
 });
@@ -546,10 +548,12 @@ function showOverlay() {
   ) {
     gameBoard.removeAttribute("inert");
     gameHeader.removeAttribute("inert");
+    gameScoreboard.removeAttribute("inert");
     overlay.classList.add("hidden");
   } else {
     gameBoard.setAttribute("inert", "");
     gameHeader.setAttribute("inert", "");
+    gameScoreboard.setAttribute("inert", "");
     overlay.classList.remove("hidden");
   }
 }
