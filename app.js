@@ -134,6 +134,17 @@ function closeRestartMenu() {
 }
 
 gameCells.forEach((cell, index) => {
+  cell.addEventListener("blur", () => {
+    let mark = "empty";
+
+    if (cell.classList.contains("game__cell--x")) {
+      mark = "X";
+    } else if (cell.classList.contains("game__cell--o")) {
+      mark = "O";
+    }
+
+    cell.setAttribute("aria-label", `${positionNames[index]}, ${mark}`);
+  });
   cell.addEventListener("click", () => {
     const computerSign = player1Mark === "x" ? "o" : "x";
     if (gameMode === "cpu" && currentTurn === computerSign) {
@@ -153,20 +164,17 @@ function makeMove(index) {
 
     if (currentTurn === "x") {
       cell.classList.add("game__cell--x");
-      cell.setAttribute(
-        "aria-label",
-        cell.getAttribute("aria-label").replace(", empty", ", X"),
-      );
+
       xArray.push(index);
       currentTurn = "o";
     } else {
       cell.classList.add("game__cell--o");
-      cell.setAttribute(
-        "aria-label",
-        cell.getAttribute("aria-label").replace(", empty", ", O"),
-      );
+
       oArray.push(index);
       currentTurn = "x";
+    }
+    if (cell !== document.activeElement) {
+      cell.setAttribute("aria-label", `${cellPosition}, ${moveMark}`);
     }
     gameAnnouncement.textContent = `${moveMark} played in the ${cellPosition.toLowerCase()}.`;
     checkWin();
