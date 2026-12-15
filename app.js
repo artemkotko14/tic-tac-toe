@@ -647,12 +647,15 @@ function loadGame() {
       xWinsElement.textContent = xWins;
       xWonTitle.classList.remove("hidden");
       endRoundMessage.classList.remove("hidden");
+      xWonTitle.focus();
     } else if (winningSign === "o") {
       oWinsElement.textContent = oWins;
       oWonTitle.classList.remove("hidden");
       endRoundMessage.classList.remove("hidden");
+      oWonTitle.focus();
     } else {
       tieTitle.classList.remove("hidden");
+      tieTitle.focus();
     }
 
     endRoundMenu.classList.remove("hidden");
