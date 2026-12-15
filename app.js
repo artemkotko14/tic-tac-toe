@@ -136,7 +136,7 @@ function closeRestartMenu() {
 }
 
 gameCells.forEach((cell, index) => {
-  cell.addEventListener("blur", () => {
+  cell.addEventListener("focus", () => {
     let mark = "empty";
 
     if (cell.classList.contains("game__cell--x")) {
@@ -147,6 +147,7 @@ gameCells.forEach((cell, index) => {
 
     cell.setAttribute("aria-label", `${positionNames[index]}, ${mark}`);
   });
+
   cell.addEventListener("click", () => {
     const computerSign = player1Mark === "x" ? "o" : "x";
     if (gameMode === "cpu" && currentTurn === computerSign) {
@@ -154,6 +155,12 @@ gameCells.forEach((cell, index) => {
     }
 
     makeMove(index);
+
+    if (cell.classList.contains("game__cell--x")) {
+      cell.setAttribute("aria-label", `${positionNames[index]}, X`);
+    } else if (cell.classList.contains("game__cell--o")) {
+      cell.setAttribute("aria-label", `${positionNames[index]}, O`);
+    }
   });
 });
 
@@ -178,7 +185,6 @@ function makeMove(index) {
     if (cell !== document.activeElement) {
       cell.setAttribute("aria-label", `${cellPosition}, ${moveMark}`);
     }
-    gameAnnouncement.textContent = `${moveMark} played in the ${cellPosition.toLowerCase()}.`;
     checkWin();
     updateBoard();
     if (xArray.length + oArray.length === 9 && !roundIsOver) {
@@ -191,6 +197,9 @@ function makeMove(index) {
       tieTitle.focus();
       showOverlay();
     }
+    gameAnnouncement.textContent = roundIsOver
+      ? `${moveMark} played in the ${cellPosition.toLowerCase()}.`
+      : `${moveMark} played in the ${cellPosition.toLowerCase()}. ${currentTurn.toUpperCase()}'s turn.`;
     saveGame();
   }
 }
@@ -647,19 +656,24 @@ function loadGame() {
       xWinsElement.textContent = xWins;
       xWonTitle.classList.remove("hidden");
       endRoundMessage.classList.remove("hidden");
-      xWonTitle.focus();
     } else if (winningSign === "o") {
       oWinsElement.textContent = oWins;
       oWonTitle.classList.remove("hidden");
       endRoundMessage.classList.remove("hidden");
-      oWonTitle.focus();
     } else {
       tieTitle.classList.remove("hidden");
-      tieTitle.focus();
     }
 
     endRoundMenu.classList.remove("hidden");
     showOverlay();
+
+    if (winningSign === "x") {
+      xWonTitle.focus();
+    } else if (winningSign === "o") {
+      oWonTitle.focus();
+    } else {
+      tieTitle.focus();
+    }
   }
   if (!roundIsOver) {
     updateBoard();
