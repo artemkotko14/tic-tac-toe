@@ -134,21 +134,10 @@ document.addEventListener("keydown", (event) => {
 function closeRestartMenu() {
   restartMenu.classList.add("hidden");
   showOverlay();
+  restartGameBtn.focus();
 }
 
 gameCells.forEach((cell, index) => {
-  cell.addEventListener("focus", () => {
-    let mark = "empty";
-
-    if (cell.classList.contains("game__cell--x")) {
-      mark = "X";
-    } else if (cell.classList.contains("game__cell--o")) {
-      mark = "O";
-    }
-
-    cell.setAttribute("aria-label", `${positionNames[index]}, ${mark}`);
-  });
-
   cell.addEventListener("click", () => {
     const computerSign = player1Mark === "x" ? "o" : "x";
     if (gameMode === "cpu" && currentTurn === computerSign) {
@@ -177,9 +166,8 @@ function makeMove(index) {
       oArray.push(index);
       currentTurn = "x";
     }
-    if (cell !== document.activeElement) {
-      cell.setAttribute("aria-label", `${cellPosition}, ${moveMark}`);
-    }
+
+    cell.setAttribute("aria-label", `${cellPosition}, ${moveMark}`);
     checkWin();
     updateBoard();
     if (xArray.length + oArray.length === 9 && !roundIsOver) {
