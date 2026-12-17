@@ -503,3 +503,8 @@ main {
   white-space: nowrap;
   border: 0;
 }
+#x-won-title:focus,
+#o-won-title:focus,
+#tie-title:focus {
+  outline: none;
+}

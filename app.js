@@ -116,6 +116,7 @@ restartGameBtn.addEventListener("click", () => {
   gameAnnouncement.textContent = "";
   restartMenu.classList.remove("hidden");
   showOverlay();
+  restartMenu.querySelector("button").focus();
 });
 restartGameConfirmBtn.addEventListener("click", () => {
   quitGame();
@@ -155,12 +156,6 @@ gameCells.forEach((cell, index) => {
     }
 
     makeMove(index);
-
-    if (cell.classList.contains("game__cell--x")) {
-      cell.setAttribute("aria-label", `${positionNames[index]}, X`);
-    } else if (cell.classList.contains("game__cell--o")) {
-      cell.setAttribute("aria-label", `${positionNames[index]}, O`);
-    }
   });
 });
 
