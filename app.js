@@ -569,6 +569,16 @@ function saveGame() {
   localStorage.setItem("ticTacToeGame", JSON.stringify(gameState));
 }
 
+function updatePlayerLabels() {
+  if (player1Mark === "x") {
+    xPlayerSpan.innerText = gameMode === "cpu" ? "(YOU)" : "(P1)";
+    oPlayerSpan.innerText = gameMode === "cpu" ? "(cpu)" : "(P2)";
+  } else {
+    oPlayerSpan.innerText = gameMode === "cpu" ? "(YOU)" : "(P1)";
+    xPlayerSpan.innerText = gameMode === "cpu" ? "(cpu)" : "(P2)";
+  }
+}
+
 function loadGame() {
   const gameState = localStorage.getItem("ticTacToeGame");
   if (!gameState) return null;
@@ -607,15 +617,7 @@ function loadGame() {
   oWinsElement.textContent = oWins;
   tiesElement.textContent = ties;
 
-  if (gameMode === "cpu") {
-    if (player1Mark === "x") {
-      xPlayerSpan.innerText = "(YOU)";
-      oPlayerSpan.innerText = "(cpu)";
-    } else {
-      oPlayerSpan.innerText = "(YOU)";
-      xPlayerSpan.innerText = "(cpu)";
-    }
-  }
+  updatePlayerLabels();
 
   if (currentTurn === "x") {
     xTurnImg.classList.remove("hidden");
