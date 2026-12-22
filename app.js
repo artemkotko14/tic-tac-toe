@@ -648,7 +648,19 @@ function loadGame() {
     } else {
       tieTitle.classList.remove("hidden");
     }
+    if (winningSign) {
+      const winningArray = winningSign === "x" ? xArray : oArray;
 
+      const winningCombination = winningCombinations.find((combination) =>
+        combination.every((index) => winningArray.includes(index)),
+      );
+
+      if (winningCombination) {
+        winningCombination.forEach((index) => {
+          gameCells[index].classList.add(`winner-${winningSign}`);
+        });
+      }
+    }
     endRoundMenu.classList.remove("hidden");
     showOverlay();
 
