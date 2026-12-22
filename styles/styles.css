@@ -451,12 +451,8 @@ main {
   background-image: url("../starter-code/assets/icon-o.svg");
 }
 
-.overlay {
-  background-color: var(--neutral950);
-  opacity: 50%;
-  z-index: 100;
-  position: fixed;
-  inset: 0;
+.game-modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
 }
 
 .winner-x {

@@ -393,13 +393,10 @@ main {
 .game__cell--o {
   background-image: url("../starter-code/assets/icon-o.svg");
 }
-.overlay {
-  background-color: var(--neutral950);
-  opacity: 50%;
-  z-index: 100;
-  position: fixed;
-  inset: 0;
+.game-modal::backdrop {
+  background: rgb(0 0 0 / 0.5);
 }
+
 .winner-x {
   background-color: var(--teal400);
   background-image: url("../starter-code/assets/icon-x-dark.svg");
