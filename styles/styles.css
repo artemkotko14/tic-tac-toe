@@ -36,6 +36,14 @@ body {
   text-transform: uppercase;
 }
 
+main {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
 .menu {
   display: flex;
   flex-direction: column;

@@ -82,6 +82,10 @@ body {
   background-color: var(--slate900);
   text-transform: uppercase;
 }
+main {
+  min-height: 100svh;
+  @include flex-center(column);
+}
 .menu {
   @include flex-center(column);
   gap: 2rem;

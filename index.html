@@ -14,52 +14,53 @@
 </head>
 
 <body>
-
-  <!-- New game menu start -->
-  <section class="menu" id="new-game-menu">
-    <div class="logo">
-      <img src="./starter-code/assets/icon-x.svg" alt="" class="logo__icon">
-      <img src="./starter-code/assets/icon-o.svg" alt="" class="logo__icon">
-    </div>
-    <div class="menu__player-setup">
-
-      <fieldset class="menu__mark-options">
-        <legend class="menu__title">
-          Pick player 1's mark
-        </legend>
-        <div class="menu__marks">
-          <label class="menu__mark" id="menu-mark-x">
-            <input type="radio" name="menu-mark" id="mark--x" class="menu__mark-input" aria-label="X">
-
-            <svg class="menu__mark-image" viewBox="0 0 64 64">
-              <path
-                d="M51.12 1.269c.511 0 1.023.195 1.414.586l9.611 9.611c.391.391.586.903.586 1.415s-.195 1.023-.586 1.414L44.441 32l17.704 17.705c.391.39.586.902.586 1.414 0 .512-.195 1.024-.586 1.415l-9.611 9.611c-.391.391-.903.586-1.415.586a1.994 1.994 0 0 1-1.414-.586L32 44.441 14.295 62.145c-.39.391-.902.586-1.414.586a1.994 1.994 0 0 1-1.415-.586l-9.611-9.611a1.994 1.994 0 0 1-.586-1.415c0-.512.195-1.023.586-1.414L19.559 32 1.855 14.295a1.994 1.994 0 0 1-.586-1.414c0-.512.195-1.024.586-1.415l9.611-9.611c.391-.391.903-.586 1.415-.586s1.023.195 1.414.586L32 19.559 49.705 1.855c.39-.391.902-.586 1.414-.586Z" />
-            </svg>
-          </label>
-          <label class="menu__mark menu__mark--selected" id="menu-mark-o">
-            <input type="radio" name="menu-mark" id="mark--o" class="menu__mark-input" aria-label="O" checked>
-
-            <svg class="menu__mark-image" viewBox="0 0 64 64">
-              <path
-                d="M33 1c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C15.327 65 1 50.673 1 33 1 15.327 15.327 1 33 1Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z" />
-            </svg>
-          </label>
-        </div>
-      </fieldset>
-      <p class="menu__hint">
-        Remember : X goes first
-      </p>
-    </div>
-
-    <div class="menu__game-modes">
-      <button type="button" class="menu__btn menu__btn--amber" id="new-game-cpu">New Game (vs CPU)</button>
-      <button type="button" class="menu__btn menu__btn--slate" id="new-game-player">New Game (vs player)</button>
-
-    </div>
-  </section>
-  <!-- New game menu end -->
-
   <main>
+    <h1 class="sr-only">Tic tac toe</h1>
+    <!-- New game menu start -->
+    <section class="menu" id="new-game-menu">
+      <div class="logo">
+        <img src="./starter-code/assets/icon-x.svg" alt="" class="logo__icon">
+        <img src="./starter-code/assets/icon-o.svg" alt="" class="logo__icon">
+      </div>
+      <div class="menu__player-setup">
+
+        <fieldset class="menu__mark-options">
+          <legend class="menu__title">
+            Pick player 1's mark
+          </legend>
+          <div class="menu__marks">
+            <label class="menu__mark" id="menu-mark-x">
+              <input type="radio" name="menu-mark" id="mark--x" class="menu__mark-input" aria-label="X">
+
+              <svg class="menu__mark-image" viewBox="0 0 64 64">
+                <path
+                  d="M51.12 1.269c.511 0 1.023.195 1.414.586l9.611 9.611c.391.391.586.903.586 1.415s-.195 1.023-.586 1.414L44.441 32l17.704 17.705c.391.39.586.902.586 1.414 0 .512-.195 1.024-.586 1.415l-9.611 9.611c-.391.391-.903.586-1.415.586a1.994 1.994 0 0 1-1.414-.586L32 44.441 14.295 62.145c-.39.391-.902.586-1.414.586a1.994 1.994 0 0 1-1.415-.586l-9.611-9.611a1.994 1.994 0 0 1-.586-1.415c0-.512.195-1.023.586-1.414L19.559 32 1.855 14.295a1.994 1.994 0 0 1-.586-1.414c0-.512.195-1.024.586-1.415l9.611-9.611c.391-.391.903-.586 1.415-.586s1.023.195 1.414.586L32 19.559 49.705 1.855c.39-.391.902-.586 1.414-.586Z" />
+              </svg>
+            </label>
+            <label class="menu__mark menu__mark--selected" id="menu-mark-o">
+              <input type="radio" name="menu-mark" id="mark--o" class="menu__mark-input" aria-label="O" checked>
+
+              <svg class="menu__mark-image" viewBox="0 0 64 64">
+                <path
+                  d="M33 1c17.673 0 32 14.327 32 32 0 17.673-14.327 32-32 32C15.327 65 1 50.673 1 33 1 15.327 15.327 1 33 1Zm0 18.963c-7.2 0-13.037 5.837-13.037 13.037 0 7.2 5.837 13.037 13.037 13.037 7.2 0 13.037-5.837 13.037-13.037 0-7.2-5.837-13.037-13.037-13.037Z" />
+              </svg>
+            </label>
+          </div>
+        </fieldset>
+        <p class="menu__hint">
+          Remember : X goes first
+        </p>
+      </div>
+
+      <div class="menu__game-modes">
+        <button type="button" class="menu__btn menu__btn--amber" id="new-game-cpu">New Game (vs CPU)</button>
+        <button type="button" class="menu__btn menu__btn--slate" id="new-game-player">New Game (vs player)</button>
+
+      </div>
+    </section>
+    <!-- New game menu end -->
+
+
     <!-- Game board start -->
     <div class="overlay hidden" id="overlay"></div>
     <div class="game hidden" id="game">
