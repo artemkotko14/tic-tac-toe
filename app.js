@@ -114,28 +114,14 @@ const positionNames = [
 });
 restartGameBtn.addEventListener("click", () => {
   gameAnnouncement.textContent = "";
-  restartMenu.classList.remove("hidden");
-  showOverlay();
-  restartMenu.querySelector("button").focus();
+  restartMenu.showModal();
 });
 restartGameConfirmBtn.addEventListener("click", () => {
   quitGame();
 });
 restartGameCancelBtn.addEventListener("click", () => {
-  closeRestartMenu();
+  restartMenu.close();
 });
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !restartMenu.classList.contains("hidden")) {
-    closeRestartMenu();
-  }
-});
-
-function closeRestartMenu() {
-  restartMenu.classList.add("hidden");
-  showOverlay();
-  restartGameBtn.focus();
-}
 
 gameCells.forEach((cell, index) => {
   cell.addEventListener("click", () => {
@@ -176,9 +162,8 @@ function makeMove(index) {
       roundIsOver = true;
       tieTitle.classList.remove("hidden");
       endRoundMessage.classList.add("hidden");
-      endRoundMenu.classList.remove("hidden");
+      endRoundMenu.showModal();
       tieTitle.focus();
-      showOverlay();
     }
     gameAnnouncement.textContent = roundIsOver
       ? `${moveMark} played in the ${cellPosition.toLowerCase()}.`
@@ -455,6 +440,7 @@ function startNewGame() {
   tiesElement.textContent = ties;
   firstTurn = "o";
   newRound();
+  gameCells[0].focus();
 }
 function checkWin() {
   [xArray, oArray].forEach((arr) => {
@@ -494,14 +480,13 @@ function checkWin() {
             endRoundMessage.innerHTML = "oh no, you lost...";
           }
         }
-        endRoundMessage.classList.remove("hidden");
-        endRoundMenu.classList.remove("hidden");
+        endRoundMenu.showModal();
+
         if (winningSign === "x") {
           xWonTitle.focus();
         } else {
           oWonTitle.focus();
         }
-        showOverlay();
 
         return;
       }
@@ -513,9 +498,7 @@ function newRound() {
   oWonTitle.classList.add("hidden");
   xWonTitle.classList.add("hidden");
   tieTitle.classList.add("hidden");
-  endRoundMenu.classList.add("hidden");
-
-  showOverlay();
+  endRoundMenu.close();
   roundIsOver = false;
   startNewRound();
   saveGame();
@@ -525,30 +508,16 @@ function quitGame() {
   clearTimeout(computerMoveTimeout);
   computerMovePending = false;
   roundIsOver = true;
-  restartMenu.classList.add("hidden");
+  if (restartMenu.open) restartMenu.close();
+  if (endRoundMenu.open) endRoundMenu.close();
   game.classList.add("hidden");
   newGameMenu.classList.remove("hidden");
-  endRoundMenu.classList.add("hidden");
-  showOverlay();
+
   localStorage.removeItem("ticTacToeGame");
+  newGameCPU.focus();
 }
 quitBtn.addEventListener("click", () => quitGame());
-function showOverlay() {
-  if (
-    endRoundMenu.classList.contains("hidden") &&
-    restartMenu.classList.contains("hidden")
-  ) {
-    gameBoard.removeAttribute("inert");
-    gameHeader.removeAttribute("inert");
-    gameScoreboard.removeAttribute("inert");
-    overlay.classList.add("hidden");
-  } else {
-    gameBoard.setAttribute("inert", "");
-    gameHeader.setAttribute("inert", "");
-    gameScoreboard.setAttribute("inert", "");
-    overlay.classList.remove("hidden");
-  }
-}
+
 function saveGame() {
   const endRoundMessageText = endRoundMessage.innerHTML;
   const gameState = {
@@ -661,16 +630,6 @@ function loadGame() {
         });
       }
     }
-    endRoundMenu.classList.remove("hidden");
-    showOverlay();
-
-    if (winningSign === "x") {
-      xWonTitle.focus();
-    } else if (winningSign === "o") {
-      oWonTitle.focus();
-    } else {
-      tieTitle.focus();
-    }
   }
   if (!roundIsOver) {
     updateBoard();
@@ -684,6 +643,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (savedGame) {
     newGameMenu.classList.add("hidden");
     game.classList.remove("hidden");
+    if (roundIsOver) {
+      endRoundMenu.showModal();
+
+      if (winningSign === "x") {
+        xWonTitle.focus();
+      } else if (winningSign === "o") {
+        oWonTitle.focus();
+      } else {
+        tieTitle.focus();
+      }
+    }
   } else {
     newGameMenu.classList.remove("hidden");
     game.classList.add("hidden");

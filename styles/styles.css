@@ -36,14 +36,6 @@ body {
   text-transform: uppercase;
 }
 
-main {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
 .menu {
   display: flex;
   flex-direction: column;
@@ -53,6 +45,7 @@ main {
   width: 100%;
   max-width: 20.4375rem;
   position: relative;
+  margin-inline: auto;
 }
 
 .logo {
@@ -343,6 +336,12 @@ main {
   padding: 2.75rem 0;
   background-color: var(--slate800);
   z-index: 200;
+  border: none;
+  max-width: none;
+}
+
+.game-modal:not([open]) {
+  display: none;
 }
 
 .game-modal__title {

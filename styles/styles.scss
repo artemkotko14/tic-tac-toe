@@ -82,16 +82,13 @@ body {
   background-color: var(--slate900);
   text-transform: uppercase;
 }
-main {
-  min-height: 100svh;
-  @include flex-center(column);
-}
 .menu {
   @include flex-center(column);
   gap: 2rem;
   width: 100%;
   max-width: rem(327);
   position: relative;
+  margin-inline: auto;
 }
 .logo {
   @include flex-center(row);
@@ -304,6 +301,11 @@ main {
   padding: rem(44) 0;
   background-color: var(--slate800);
   z-index: 200;
+  border: none;
+  max-width: none;
+}
+.game-modal:not([open]) {
+  display: none;
 }
 .game-modal__title {
   @include text-preset-2();
